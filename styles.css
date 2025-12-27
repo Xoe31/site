@@ -1,0 +1,545 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --discord-blurple: #5865F2;
+    --discord-dark: #2C2F33;
+    --discord-darker: #23272A;
+    --discord-darkest: #1E2124;
+    --discord-text: #FFFFFF;
+    --discord-text-secondary: #B9BBBE;
+    --discord-text-tertiary: #72767D;
+    --discord-green: #1DB954;
+    --spotify-green: #1DB954;
+    --youtube-red: #FF0000;
+    --github-gray: #24292e;
+    --discord-link: #00AFF4;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B9BBBE;
+    --text-link: #00AFF4;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #FFFFFF;
+    min-height: 100vh;
+    line-height: 1.375;
+    overflow-x: hidden;
+    position: relative;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Rainy City Background */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #2d1b3d 100%);
+    overflow: hidden;
+}
+
+.city-skyline {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    background-image: 
+        linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(255,255,255,0.03) 2px,
+            rgba(255,255,255,0.03) 4px
+        );
+    background-size: 100% 100%, 20px 100%;
+}
+
+.city-skyline::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to top, rgba(255,200,100,0.1) 0%, transparent 30%),
+        linear-gradient(to top, rgba(255,150,50,0.15) 0%, transparent 40%);
+    background-size: 100% 100%;
+    animation: cityLights 3s ease-in-out infinite alternate;
+}
+
+@keyframes cityLights {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Rain Effect */
+.rain-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    background-size: 2px 20px;
+    animation: rain 0.5s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes rain {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 20px; }
+}
+
+/* Container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Glass Card */
+.glass-card {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(30, 33, 36, 0.4);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    position: relative;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Banner Section */
+.banner-section {
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.2) 0%, rgba(114, 137, 218, 0.15) 100%);
+    padding: 40px 20px 60px;
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.profile-pictures {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: -10px;
+    position: relative;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    background: var(--discord-darker);
+    position: relative;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.center-pic {
+    width: 120px;
+    height: 120px;
+    z-index: 2;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    margin: 0 auto;
+}
+
+/* Profile Info Section */
+.profile-info-section {
+    padding: 20px 30px;
+    text-align: center;
+    background: rgba(30, 33, 36, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.profile-name {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
+
+.time-info {
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    margin-bottom: 12px;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    color: #00AFF4;
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+.location-text {
+    color: #00AFF4;
+}
+
+.location-icon {
+    font-size: 1rem;
+}
+
+.quote {
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: #FFFFFF;
+    border-left: 3px solid var(--discord-blurple);
+    padding-left: 15px;
+    margin: 20px auto;
+    text-align: left;
+    max-width: 90%;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.quote-author {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.875rem;
+    font-style: normal;
+    color: #FFFFFF;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+/* Social Icons Section */
+.social-icons-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 30px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.social-icons-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 20%, rgba(255, 255, 255, 0.1) 80%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.social-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 1;
+}
+
+.social-icon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.social-icon:hover::before {
+    opacity: 1;
+}
+
+.social-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    z-index: 1;
+    position: relative;
+}
+
+.social-icon.discord svg {
+    fill: rgba(255, 255, 255, 0.95);
+}
+
+.social-icon.youtube svg {
+    fill: rgba(255, 255, 255, 0.9);
+}
+
+.social-icon.github svg {
+    fill: rgba(255, 255, 255, 0.9);
+}
+
+.social-icon.globe svg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 1.5;
+}
+
+.social-icon:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.social-icon:hover svg {
+    fill: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+}
+
+/* Activity Sections */
+.activity-sections {
+    padding: 0 30px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-box {
+    background: rgba(35, 39, 42, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+.activity-box:hover {
+    background: rgba(35, 39, 42, 0.5);
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.spotify-logo {
+    font-size: 1.5rem;
+}
+
+.discord-logo-small {
+    font-size: 1.3rem;
+}
+
+.activity-title {
+    font-weight: 500;
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+}
+
+.spotify-box .activity-title {
+    color: #1DB954;
+    font-weight: 500;
+}
+
+.activity-subtitle {
+    color: #B9BBBE;
+    font-size: 0.8125rem;
+    margin-left: 35px;
+    margin-top: 5px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.spotify-player-container {
+    margin-top: 12px;
+    width: 100%;
+    background: transparent;
+    position: relative;
+}
+
+.spotify-player-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(35, 39, 42, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    z-index: -1;
+}
+
+.spotify-player-container iframe {
+    width: 100%;
+    height: 80px;
+    border: none;
+    border-radius: 12px;
+    background: transparent !important;
+    opacity: 0.95;
+    mix-blend-mode: screen;
+}
+
+/* Forte Box */
+.forte-box {
+    padding: 15px;
+}
+
+.activity-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.forte-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.forte-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.forte-info {
+    flex: 1;
+}
+
+.forte-name {
+    font-weight: 500;
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+}
+
+.join-button {
+    background: var(--discord-blurple);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    letter-spacing: 0;
+}
+
+.join-button:hover {
+    background: #4752C4;
+    transform: scale(1.05);
+    color: #FFFFFF;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .glass-card {
+        max-width: 100%;
+        margin: 10px;
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+    }
+
+    .quote {
+        font-size: 1rem;
+    }
+
+    .social-icons-section {
+        gap: 10px;
+    }
+
+    .social-icon {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Background Music Player */
+.background-music-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.background-music-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    opacity: 0;
+    pointer-events: auto;
+}
+
+/* Selection Color */
+::selection {
+    background: var(--discord-blurple);
+    color: white;
+}
